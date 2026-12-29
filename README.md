@@ -3,7 +3,7 @@
 A fictional conversation rehearsal: describe a scene, practise a turn, and receive a Sarvam-generated partner response. It does not predict a real person's feelings.
 
 ## Run
-This is a loopback-only demo, not a public deployment. With Node.js 18 or newer and the project dependencies installed, run `npm start` in this folder and open http://127.0.0.1:4318.
+By default this is a loopback-only prototype. With Node.js 18 or newer and the project dependencies installed, run `npm start` in this folder and open http://127.0.0.1:4318.
 
 For a fresh setup, install the locked dependencies with `npm ci --ignore-scripts`. Copy `.env.example` to `.env` only if `.env` does not already exist, then configure the needed values locally. Never commit or share `.env`.
 
@@ -19,3 +19,8 @@ The UI explains what is sent before each optional feature. Use synthetic or non-
 Generated images are stills and may not match the scene. The animated preset is not the person in that image. Live English and the preset have been exercised with users, but interruption timing, startup reliability and lip-sync quality have not been comprehensively validated. The agent sometimes responded during pauses in an interview answer.
 
 The last npm audit reported two high-severity findings through the Sarvam SDK's `speaker` dependency, with no fix available at that time. The browser build maps away `speaker`; this local prototype is not security-reviewed for public or untrusted use.
+## Experimental Render demo
+
+Hosted mode requires Render's `RENDER`, `PORT`, and `RENDER_EXTERNAL_URL` and a private `DEMO_PASSWORD` of at least 24 characters. HTTP Basic sign-in uses username `demo` and that password. Configure provider keys as private environment variables, not in the repository.
+
+A best-effort per-process quota limits provider-backed routes. It resets on restart and is not a billing cap. Free services can sleep and take time to wake. This prototype is not security-reviewed for public or untrusted use.

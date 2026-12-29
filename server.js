@@ -1,6 +1,14 @@
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
-const host = "127.0.0.1", port = 4318, origin = `http://${host}:${port}`;
+const hosted = process.env.RENDER === "true";
+const host = hosted && process.env.BOL_BIND_LOOPBACK !== "1" ? "0.0.0.0" : "127.0.0.1";
+const port = hosted ? Number(process.env.PORT) : 4318;
+const origin = hosted ? process.env.RENDER_EXTERNAL_URL : `http://${host}:${port}`;
+if (hosted && (!Number.isInteger(port) || port < 1 || port > 65535 || !/^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(origin || "") || !process.env.DEMO_PASSWORD || process.env.DEMO_PASSWORD.length < 24)) throw new Error("Hosted mode requires a valid Render URL, port, and demo password of at least 24 characters.");
+const crypto = require("node:crypto");
+const expectedAuth = hosted ? `Basic ${Buffer.from(`demo:${process.env.DEMO_PASSWORD}`).toString("base64")}` : "";
+function authorized(req) { if (!hosted) return true; const hash = (s) => crypto.createHash("sha256").update(s).digest(); return crypto.timingSafeEqual(hash(req.headers.authorization || ""), hash(expectedAuth)); }
+let quotaWindow = Date.now(), quotaCount = 0, authWindow = Date.now(), authFailures = 0;
 const assets = { "/":["index.html","text/html; charset=utf-8"], "/index.html":["index.html","text/html; charset=utf-8"], "/styles.css":["styles.css","text/css; charset=utf-8"], "/app.js":["app.js","text/javascript; charset=utf-8"] };
 assets["/live.js"] = ["live.js", "text/javascript; charset=utf-8"];
 assets["/simli-sdk.js"] = ["simli-sdk.js", "text/javascript; charset=utf-8"];
@@ -14,7 +22,10 @@ function validText(value, max) { return typeof value === "string" && value.trim(
 const voice = require("./voice-proxy")({ origin, key });
 const simli = require("./simli-proxy")({ origin, key });
 const server = http.createServer(async (req, res) => {
-    if (req.headers.host !== `${host}:${port}`) return json(res, 403, { error:"Invalid host." });
+    if (req.headers.host !== new URL(origin).host) return json(res, 403, { error: "Invalid host." });
+    if (!authorized(req)) { if (Date.now() - authWindow >= 60000) { authWindow = Date.now(); authFailures = 0; } if (++authFailures > 30) return json(res, 429, { error: "Please try again later." }); res.writeHead(401, { "WWW-Authenticate": 'Basic realm="Bol Do", charset="UTF-8"', "Cache-Control": "no-store" }); return res.end("Sign-in required."); }
+    const chargePath = req.url.split("?")[0];
+    if (hosted && (chargePath.startsWith("/voice-runtime/") || ["/api/stt", "/api/chat", "/api/tts", "/api/image", "/api/simli-session"].includes(chargePath))) { if (Date.now() - quotaWindow >= 3600000) { quotaWindow = Date.now(); quotaCount = 0; } if (++quotaCount > 40) return json(res, 429, { error: "Demo usage limit reached. Try again later." }); }``
     try { if (await voice.handle(req, res)) return; if (await simli.handle(req, res)) return; } catch { return json(res, 500, { error: "Voice route failed." }); }
     if (req.method === "GET" && assets[req.url]) { try { const [file, type] = assets[req.url]; const data = fs.readFileSync(path.join(__dirname, "public", file)); res.writeHead(200, { "Content-Type":type, "Cache-Control":"no-store", "X-Content-Type-Options":"nosniff", "Content-Security-Policy":"default-src 'self'; img-src 'self' data:; media-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" }); return res.end(data); } catch { return json(res, 404, { error:"Asset not found." }); } }
     if (req.method !== "POST" || req.headers.origin !== origin || !["/api/chat","/api/stt","/api/tts","/api/image"].includes(req.url)) return json(res, 404, { error:"Not found." });
