@@ -1,0 +1,1 @@
+{"name":"form-relay","version":"0.1.0","private":true,"scripts":{"start":"node server.js","test":"node --test server.test.js client.test.js"},"engines":{"node":">=18"},"dependencies":{"@sarvam/voice-agents-sdk":"^0.0.42","pdfjs-dist":"6.5.438","simli-client":"^3.2.0","ws":"^8.23.4"},"devDependencies":{"esbuild":"^0.28.2"}}

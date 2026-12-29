@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bol Do — a little courage before the big words</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><a class="logo" href="/">bol<span>·do</span><i>✦</i></a><span class="topnote">A LITTLE COURAGE, BEFORE THE BIG WORDS</span><span class="topbadge"><span>✦</span> REHEARSAL ROOM 01</span></header>
+<main>
+<section class="story">
+<div class="story-head"><div><div class="eyebrow">THE MOMENTS THAT MATTER <span>✦</span></div><h1>Some words<br><em>deserve a rehearsal.</em></h1></div><p class="intro">A little space to find your voice before a big conversation.</p></div>
+<div class="stage" id="stage" aria-label="An illustrated practice stage with two fictional characters">
+<div class="star star1"></div><div class="star star2"></div><div class="star star3"></div><div class="moon"></div>
+<div class="scene-tag"><span>SCENE 01 / YOUR PRACTICE</span><strong id="sceneTitle">THE BIG QUESTION</strong></div>
+<div class="cloudline"></div><div class="buildings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="figure boy"><div class="shadow"></div><div class="legs"></div><div class="body"></div><div class="neck"></div><div class="head"><div class="hair"></div><div class="ear"></div><div class="eyes">• •</div><div class="smile"></div></div><div class="arm"></div></div>
+<div class="figure partner"><div class="shadow"></div><div class="legs"></div><div class="body"></div><div class="neck"></div><div class="head"><div class="hair"></div><div class="ear"></div><div class="eyes">• •</div><div class="smile"></div></div><div class="arm"></div></div>
+<div class="plant plant1">✿<br>╱</div><div class="plant plant2">✿<br>╱</div><div class="floor"></div>
+<div class="stage-bubble" id="stageBubble">Take your time.<br>I'm listening. <span>✦</span></div>
+<div class="scene-bottom"><span>YOUR PRACTICE STAGE</span><span>✦ &nbsp; ILLUSTRATED, NOT GENERATED &nbsp; ✦</span></div>
+</div>
+<div class="voice-companion" id="voiceCompanion"><div class="portrait" aria-hidden="true"><div class="portrait-hair"></div><div class="portrait-face"><i class="portrait-eyes"></i><i class="portrait-mouth"></i></div><div class="portrait-shirt"></div></div><div class="companion-copy"><strong>YOUR FICTIONAL PARTNER</strong><span>Illustrated voice companion</span><small>Moves while the voice plays · not lip-sync</small></div><div class="voice-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="simliStage" class="simli-stage" hidden><video id="simliVideo" autoplay playsinline muted aria-label="Animated fictional preset"></video><audio id="simliAudio" autoplay></audio><p>SIMLI PRESET · separate from the generated scene</p></div>
+<div class="story-footer"><span>01 / A CONVERSATION, NOT A SCRIPT</span><span>✦ TAKE IT AT YOUR OWN PACE</span><a class="story-link" href="#history">VIEW CONVERSATION ↓</a></div>
+</section>
+<section class="room">
+<div class="room-top"><span>YOUR REHEARSAL</span><span class="room-number">✦ 01</span></div>
+<h2>Make it<br><em>your moment.</em></h2>
+<p class="room-intro">Describe the conversation you want to practise. Your scene partner is fictional, not a prediction of a real person's feelings.</p>
+<label class="scenario-label" for="scenario">01 / SET THE SCENE</label>
+<textarea id="scenario" maxlength="500">I want to practise proposing to my girlfriend.</textarea><div class="examples" role="group" aria-label="Example scenes"><span>TRY AN EXAMPLE</span><div><button type="button" data-scene="I want to practise a frontend job interview with an interviewer.">INTERVIEW</button><button type="button" data-scene="I want to tell my partner I love them.">I LOVE YOU</button><button type="button" data-scene="I want to ask a colleague for help with a project.">ASK FOR HELP</button></div><small>Changing the prompt keeps the current image. Create a new one to match.</small></div>
+<button type="button" id="imagine" class="imagine">✦ CREATE SCENE IMAGE</button><p class="image-note">Optional: your scene description is sent to Cloudflare to generate an image.</p><p id="imageStatus" class="image-status" role="status"></p>
+<div class="settings"><label for="language">PRACTISE IN</label><select id="language"><option value="hi-IN">Hindi / हिंदी</option><option value="en-IN">English</option></select><span>✦ &nbsp; JUST PRACTICE</span></div>
+<div class="voice-choice"><label for="speaker">TURN-BY-TURN VOICE</label><select id="speaker"><option value="">Sarvam default</option><option value="neha">Neha · warm</option><option value="kavya">Kavya · articulate</option><option value="aditya">Aditya · crisp</option><option value="rahul">Rahul · authoritative</option></select><small>For recorded or typed turns only.</small></div>
+<div class="voice-choice"><label for="liveVoice">LIVE VOICE (ENGLISH)</label><select id="liveVoice"><option value="2">Simran · expressive</option><option value="3">Shubh · lively</option></select><small>Choose before starting live voice.</small></div>
+<div class="avatar-choice"><label class="avatar-toggle"><input type="checkbox" id="avatarEnabled"> EXPERIMENTAL ANIMATED PARTNER · LIVE ENGLISH ONLY</label><p class="disclosure">Optional for live English only. The partner’s generated speech goes to Simli and uses free minutes; the microphone goes to Sarvam. A preset appears separately from your scene and may add delay.</p><label for="avatarFace">SIMLI PRESET</label><select id="avatarFace"><option value="auto">Auto suggestion</option><option value="anna">Anna</option><option value="mei">Mei</option><option value="mateo">Mateo</option></select><small id="avatarSuggestion"></small><small id="avatarState" aria-live="polite">Avatar off.</small></div>
+<div class="rule"></div>
+<div class="turn"><span class="turn-dot"></span><span>02 / YOUR TURN</span><small>Say it in your own words</small></div>
+<label class="sr-only" for="words">Your practice words</label>
+<textarea id="words" maxlength="1200" placeholder="Start wherever you feel comfortable..."></textarea>
+<div class="actions"><button type="button" id="mic" class="mic"><span>●</span> RECORD YOUR TURN</button><button type="button" id="send" class="send">SEND TEXT <span>↗</span></button></div>
+<p class="disclosure">When you stop (or after 25 seconds), your voice goes to Sarvam. The transcript and scene are sent automatically for a fictional reply. Use Send Text for typed or edited turns. Avoid personal details.</p>
+<div class="status" id="status" role="status" aria-live="polite">Ready when you are. ✦</div>
+<div class="reply-card" id="replyCard" hidden><div class="reply-head"><span>FICTIONAL SCENE PARTNER</span><span>✦</span></div><p id="reply"></p><button type="button" id="listen">▶ &nbsp; HEAR THE REPLY</button></div>
+<section class="history" id="history" hidden aria-label="Conversation transcript"><div class="history-head"><span>YOUR CONVERSATION</span><span>TURN BY TURN</span></div><ol id="historyList"></ol></section>
+<div class="room-foot"><span>POWERED BY SARVAM</span><button type="button" id="reset">START AGAIN ↺</button></div>
+</section>
+</main>
+<footer><span>SMALL STEPS. BRAVE WORDS.</span><span>✦ A PRACTICE SPACE, NOT A PREDICTION</span><span>MADE FOR REAL MOMENTS</span></footer>
+</div>
+</body>
+</html>
